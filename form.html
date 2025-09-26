@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Feedback Form</title>
+  <link rel="stylesheet" href="form.css">
+</head>
+<body>
+</body>
+  <a href="index.html" style="position:absolute;top:24px;left:24px;z-index:10;"><button class="action-btn" style="min-width:120px;">HOME</button></a>
+  <div class="form-container">
+    <form id="feedbackForm">
+      <h2>Feedback</h2>
+
+      <label for="name">Name:</label>
+      <input type="text" id="name" required>
+
+      <label for="email">Email:</label>
+      <input type="email" id="email" required>
+
+      <label for="rating">Rating:</label>
+      <select id="rating" required>
+        <option value="">--Select Rating--</option>
+        <option>1 - Poor</option>
+        <option>2 - Fair</option>
+        <option>3 - Good</option>
+        <option>4 - Very Good</option>
+        <option>5 - Excellent</option>
+      </select>
+
+      <label for="comments">Comments:</label>
+      <textarea id="comments" maxlength="200" placeholder="Write your feedback (max 200 chars)..."></textarea>
+
+      <input type="submit" value="Submit">
+
+      <div id="message"></div>
+    </form>
+  </div>
+  <script>
+    document.getElementById("feedbackForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      let name = document.getElementById("name").value.trim();
+      let email = document.getElementById("email").value.trim();
+      let rating = document.getElementById("rating").value;
+      let comments = document.getElementById("comments").value;
+
+      // Basic validation
+      if (!name || !email || !rating) {
+        alert("Please fill in all required fields!");
+        return;
+      }
+
+      // Email validation regex
+      let emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+      if (!email.match(emailPattern)) {
+        alert("Please enter a valid email!");
+        return;
+      }
+
+      document.getElementById("message").textContent = 
+        "Thank you, " + name + "! Your feedback has been submitted.";
+      document.getElementById("feedbackForm").reset();
+    });
+  </script>
+</body>
+</body>
+</html>

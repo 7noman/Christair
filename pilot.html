@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pilot Form</title>
+    <link rel="stylesheet" href="pilot.css">
+</head>
+<body>
+            <a href="index.html" style="position:absolute;top:24px;left:24px;z-index:10;"><button class="action-btn" style="min-width:120px;">HOME</button></a>
+            <div class="overlay">
+                <div class="container">
+                    <h2>Pilot Form</h2>
+                    <form>
+                        <label for="name">Name:</label>
+                        <input type="text" id="name" name="name" required>
+
+                        <label for="age">Age:</label>
+                        <input type="number" id="age" name="age" min="1" max="100" required>
+
+                        <label for="education">Education:</label>
+                        <input type="text" id="education" name="education" required>
+
+                        <label>Gender:</label>
+                        <div class="gender-group">
+                            <input type="radio" id="male" name="gender" value="Male">
+                            <label for="male">Male</label>
+                            <input type="radio" id="female" name="gender" value="Female">
+                            <label for="female">Female</label>
+                        </div>
+                            <button type="submit" class="action-btn" style="margin-top:16px;min-width:120px;">Submit</button>
+                    </form>
+                </div>
+            </div>
+</body>
+</html>

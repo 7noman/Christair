@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flight Demo: Loops, Decisions, Functions</title>
+  <link rel="stylesheet" href="js1.css">
+</head>
+<body>
+  <a href="index.html" style="position:absolute;top:24px;left:24px;z-index:10;"><button class="action-btn" style="min-width:120px;">HOME</button></a>
+  <div class="box">
+    <h2>Flight Fare</h2>
+    <form id="flightForm">
+      <label for="seats">Available Seats:</label>
+      <input type="number" id="seats" name="seats" min="0" value="15" required>
+
+      <label for="baseFare">Base Fare (₹):</label>
+      <input type="number" id="baseFare" name="baseFare" min="0" value="5000" required>
+
+      <label for="tax">Tax (₹):</label>
+      <input type="number" id="tax" name="tax" min="0" value="1200" required>
+
+      <label for="discount">Discount (₹):</label>
+      <input type="number" id="discount" name="discount" min="0" value="800" required>
+
+      <label for="flightCount">Number of Flights:</label>
+      <input type="number" id="flightCount" name="flightCount" min="1" max="10" value="3" required>
+
+      <button type="submit">Show Details</button>
+    </form>
+    <div id="outputBox"></div>
+  </div>
+  <script>
+    // Function to calculate fare
+    function calculateFare(baseFare, tax, discount) {
+      return baseFare + tax - discount;
+    }
+
+    // Function to generate flights using loop control
+    function generateFlights(count) {
+      let cities = ["Delhi", "Mumbai", "Bengaluru", "Chennai", "Kolkata", "Dubai", "New York", "London", "Singapore", "Bangkok"];
+      let flights = [];
+      for (let i = 0; i < count; i++) {
+        let from = cities[i % cities.length];
+        let to = cities[(i+1) % cities.length];
+        flights.push(`Flight ${100+i} ${from} → ${to}`);
+      }
+      return flights;
+    }
+
+    document.getElementById('flightForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      // Decision controls
+      let seats = parseInt(document.getElementById('seats').value);
+      let baseFare = parseFloat(document.getElementById('baseFare').value);
+      let tax = parseFloat(document.getElementById('tax').value);
+      let discount = parseFloat(document.getElementById('discount').value);
+      let flightCount = parseInt(document.getElementById('flightCount').value);
+
+      let availabilityMessage = seats > 0 ? "Seats Available" : "Flight Full";
+
+      // Loop control: generate flights
+      let flights = generateFlights(flightCount);
+      let flightList = "<ul style='list-style-type:none; padding:0; margin:0;'>";
+      for (let i = 0; i < flights.length; i++) {
+        flightList += `<li>${flights[i]}</li>`;
+      }
+      flightList += "</ul>";
+
+      // Function: calculate fare
+      let totalFare = calculateFare(baseFare, tax, discount);
+
+      document.getElementById("outputBox").innerHTML = `
+        <strong>${availabilityMessage}</strong> <br><br>
+        <strong>Available Flights:</strong> ${flightList}
+        <strong>Fare Calculation:</strong> ₹${totalFare}
+      `;
+    });
+  </script>
+</body>
+</html>

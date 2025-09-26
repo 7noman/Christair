@@ -1,0 +1,83 @@
+body {
+    background: linear-gradient(120deg, #aee9fc 0%, #2193b0 100%);
+    font-family: 'Segoe UI', 'Arial', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+.form-container {
+    background: rgba(255,255,255,0.97);
+    border-radius: 18px;
+    box-shadow: 0 4px 24px rgba(33,147,176,0.18);
+    padding: 36px 32px 28px 32px;
+    width: 370px;
+    text-align: center;
+}
+
+h2 {
+    color: #2193b0;
+    font-size: 2rem;
+    margin-bottom: 24px;
+    font-family: 'Segoe UI', 'Arial', sans-serif;
+}
+label {
+    font-weight: bold;
+    color: #1565c0;
+    margin-bottom: 6px;
+    text-align: left;
+    display: block;
+}
+input[type="text"], input[type="email"], select, textarea {
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #2193b0;
+    font-size: 1.1rem;
+    margin-bottom: 14px;
+    width: 100%;
+    box-sizing: border-box;
+}
+textarea {
+    min-height: 60px;
+    resize: vertical;
+}
+input[type="submit"] {
+    background: linear-gradient(90deg, #aee9fc 0%, #2193b0 100%);
+    color: #fff;
+    font-size: 1.2rem;
+    font-family: 'Segoe UI', 'Arial', sans-serif;
+    font-weight: bold;
+    padding: 12px 32px;
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(33,147,176,0.12);
+    cursor: pointer;
+    transition: background 0.3s, transform 0.2s, box-shadow 0.2s;
+    margin: 0 auto;
+    display: inline-block;
+    min-width: 180px;
+}
+input[type="submit"]:hover {
+    background: linear-gradient(90deg, #2193b0 0%, #aee9fc 100%);
+    color: #1565c0;
+    transform: scale(1.08);
+    box-shadow: 0 4px 16px rgba(33,147,176,0.18);
+}
+#message {
+    text-align: center;
+    margin-top: 10px;
+    font-weight: bold;
+    color: #2193b0;
+    font-size: 1.1rem;
+}
+@media (max-width: 600px) {
+    .form-container {
+        width: 98vw;
+        padding: 16px 6px;
+    }
+    h2 {
+        font-size: 1.3rem;
+    }
+}

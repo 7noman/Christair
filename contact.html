@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | Christ Air</title>
+    <link rel="stylesheet" href="contact.css">
+</head>
+<body>
+</body>
+        <a href="index.html" style="position:absolute;top:24px;left:24px;z-index:10;"><button class="action-btn" style="min-width:120px;">HOME</button></a>
+        <div class="contact-container">
+        <h2>Contact Christ Air</h2>
+        <form id="contactForm">
+            <label for="name">Name:</label>
+            <input type="text" id="name" name="name" required>
+
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" required>
+
+            <label for="message">Message:</label>
+            <textarea id="messageInput" name="message" maxlength="300" required placeholder="How can we help you?"></textarea>
+
+            <button type="submit">Send Message</button>
+            <div id="message"></div>
+        </form>
+        <div class="contact-info">
+            <strong>Email:</strong> support@christair.com<br>
+            <strong>Phone:</strong> +91-98765-43210<br>
+            <strong>Address:</strong> Christ Air HQ, Aviation Road, New Delhi, India<br>
+            <strong>Hours:</strong> Mon-Sat 9:00am - 7:00pm IST
+        </div>
+    </div>
+    <script>
+        document.getElementById("contactForm").addEventListener("submit", function(e) {
+            e.preventDefault();
+            let name = document.getElementById("name").value.trim();
+            let email = document.getElementById("email").value.trim();
+            let messageText = document.getElementById("messageInput").value.trim();
+            if (!name || !email || !messageText) {
+                alert("Please fill in all fields.");
+                return;
+            }
+            let emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+            if (!email.match(emailPattern)) {
+                alert("Please enter a valid email address.");
+                return;
+            }
+            document.getElementById("message").textContent = `Thank you, ${name}! Your message has been sent.`;
+            document.getElementById("contactForm").reset();
+        });
+    </script>
+</body>
+</html>

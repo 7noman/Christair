@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flight Fare Info</title>
+  <link rel="stylesheet" href="js2.css">
+</head>
+<body>
+</body>
+<a href="index.html" style="position:absolute;top:24px;left:24px;z-index:10;"><button class="action-btn" style="min-width:120px;">HOME</button></a>
+<div class="container">
+  <h2>Flight Fare Info</h2>
+  <form id="fareForm">
+    <label for="flightDetails">Flight Details:</label>
+    <input type="text" id="flightDetails" name="flightDetails" placeholder="e.g. AI-202 | Delhi → Dubai" required>
+
+    <label for="baseFare">Base Fare (₹):</label>
+    <input type="number" id="baseFare" name="baseFare" min="0" required>
+
+    <label for="tax">Tax (₹):</label>
+    <input type="number" id="tax" name="tax" min="0" required>
+
+    <label for="discount">Discount (₹):</label>
+    <input type="number" id="discount" name="discount" min="0" required>
+
+    <label for="available">Available:</label>
+    <select id="available" name="available">
+      <option value="true">Yes</option>
+      <option value="false">No</option>
+    </select>
+
+    <button type="submit">Show Fare Info</button>
+  </form>
+  <div class="info-box" id="jsOutput"></div>
+</div>
+<script>
+  document.getElementById('fareForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const flightDetails = document.getElementById('flightDetails').value;
+    const baseFare = parseFloat(document.getElementById('baseFare').value) || 0;
+    const tax = parseFloat(document.getElementById('tax').value) || 0;
+    const discount = parseFloat(document.getElementById('discount').value) || 0;
+    const available = document.getElementById('available').value === 'true';
+    const totalFare = baseFare + tax - discount;
+    const isLongDistance = baseFare > 4000;
+    document.getElementById("jsOutput").innerHTML = `
+      <strong>Flight:</strong> ${flightDetails} <br>
+      <strong>Base Fare:</strong> ₹${baseFare} <br>
+      <strong>Tax:</strong> ₹${tax} <br>
+      <strong>Discount:</strong> ₹${discount} <br>
+      <strong>Total Fare:</strong> ₹${totalFare} <br>
+      <strong>Available:</strong> ${available ? 'Yes' : 'No'} <br>
+      <strong>Long Distance Flight:</strong> ${isLongDistance ? 'Yes' : 'No'}
+    `;
+  });
+</script>
+</body>
+</html>
